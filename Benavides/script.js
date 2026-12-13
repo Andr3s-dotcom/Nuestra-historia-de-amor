@@ -4,14 +4,14 @@
 const recuerdos = [
   {
     imagen: "Foto1.jpeg",
-    titulo: "El día que todo comenzó",
-    fecha: "Nuestro primer encuentro",
-    descripcion: "Todavía recuerdo los nervios y la sonrisa con la que me recibiste. Ahí empezó mi historia favorita."
+    titulo: "Nuestro regalo de DIOS",
+    fecha: "23 DE JULIO DE 2026",
+    descripcion: "Todavía recuerdo los nervios y la sonrisa con la que me recibiste. Ahí empezó mi regalo de DIOS."
   },
   {
     imagen: "Foto2.jpeg",
     titulo: "Nuestra primera aventura",
-    fecha: "Viaje inolvidable",
+    fecha: "Escapaditas de noche",
     descripcion: "Contigo cualquier destino se convierte en el mejor lugar del mundo."
   },
   {
@@ -46,9 +46,9 @@ const recuerdos = [
   },
   {
     imagen: "Foto8.jpeg",
-    titulo: "Nuestro gran paso",
+    titulo: "Nuestro primer fin de año",
     fecha: "Un recuerdo eterno",
-    descripcion: "El día que confirmamos que queremos caminar de la mano para siempre."
+    descripcion: "El instante exacto en que el 'tú y yo' se convirtió en un para siempre que cambió nuestras vidas."
   },
   {
     imagen: "Foto9.jpeg",
