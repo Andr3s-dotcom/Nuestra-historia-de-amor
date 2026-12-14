@@ -390,7 +390,152 @@ body {
 }
 
 .letter-text {
-  line-height: 1.7;
-  font-size: 1.05rem;
-  color: #e5e5e5;
+  /* ==========================================
+   ADAPTACIÓN PARA CELULARES (PANTALLAS MÓVILES)
+   ========================================== */
+@media (max-width: 768px) {
+  /* Pantalla de perfil */
+  .logo-top {
+    position: static;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+  }
+
+  .profile-screen {
+    padding: 20px;
+  }
+
+  .profile-screen h1 {
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+
+  .profile-card img {
+    width: 135px;
+    height: 135px;
+  }
+
+  /* Barra superior (Navbar) */
+  .navbar {
+    padding: 12px 16px;
+    background: rgba(20, 20, 20, 0.92);
+  }
+
+  .nav-left {
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .music-pill {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Banner principal (Hero) */
+  .hero {
+    height: auto;
+    min-height: 72vh;
+    padding: 100px 20px 60px;
+    align-items: flex-end;
+    background-position: center top;
+  }
+
+  .hero-content {
+    margin-top: 0;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.8rem;
+  }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    margin-bottom: 18px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-play, .btn-info {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+  }
+
+  /* Cuadrícula Top 10 ordenada en 2 columnas */
+  .row {
+    padding: 15px 16px 50px;
+    margin-top: -15px;
+  }
+
+  .row h2 {
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+  }
+
+  .carousel {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    justify-content: center;
+  }
+
+  .rank-number {
+    font-size: 4.2rem;
+    -webkit-text-stroke: 2px #595959;
+    margin-right: -12px;
+  }
+
+  .card-poster {
+    width: 115px;
+    height: 165px;
+  }
+
+  .card-caption {
+    font-size: 0.75rem;
+    padding: 15px 6px 6px;
+  }
+
+  /* Ventana de foto ampliada y carta en celular */
+  .modal {
+    padding: 10px;
+  }
+
+  .modal-card {
+    max-height: 92vh;
+  }
+
+  .modal-card img {
+    max-height: 50vh;
+  }
+
+  .modal-info {
+    padding: 16px;
+  }
+
+  .modal-info h3 {
+    font-size: 1.25rem;
+  }
+
+  .letter-card {
+    padding: 24px 20px;
+  }
 }
