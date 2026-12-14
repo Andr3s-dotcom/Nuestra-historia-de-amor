@@ -83,7 +83,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
   z-index: 100;
 }
 
@@ -106,13 +106,14 @@ body {
   font-size: 0.95rem;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: #ffffff;
   font-weight: bold;
 }
 
 .music-pill {
-  background: rgba(229, 9, 20, 0.9);
+  background: rgba(229, 9, 20, 0.92);
   color: white;
   border: none;
   padding: 8px 18px;
@@ -196,7 +197,8 @@ body {
   gap: 12px;
 }
 
-.btn-play, .btn-info {
+.btn-play,
+.btn-info {
   padding: 10px 24px;
   border-radius: 4px;
   border: none;
@@ -216,31 +218,47 @@ body {
   color: #ffffff;
 }
 
-.btn-play:hover, .btn-info:hover {
+.btn-play:hover,
+.btn-info:hover {
   opacity: 0.8;
 }
 
-/* CARRUSEL TOP 10 */
+/* ==========================================
+   CARRUSEL HORIZONTAL TOP 10 (ESTILO NETFLIX)
+   ========================================== */
 .row {
-  padding: 20px 40px 60px;
-  margin-top: -40px;
+  padding: 20px 0 60px;
+  margin-top: -35px;
 }
 
 .row h2 {
   font-size: 1.4rem;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+  padding: 0 40px;
 }
 
 .carousel {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 20px;
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 18px;
+  padding: 15px 40px 25px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Oculta barra en Firefox */
+}
+
+.carousel::-webkit-scrollbar {
+  display: none; /* Oculta barra en Chrome/Safari/Móvil */
 }
 
 .card {
   position: relative;
   display: flex;
   align-items: center;
+  flex: 0 0 auto; /* Evita que las tarjetas se encojan y obliga a deslizar hacia el lado */
+  scroll-snap-align: start;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -251,24 +269,24 @@ body {
 }
 
 .rank-number {
-  font-size: 6.5rem;
+  font-size: 7.2rem;
   font-weight: 900;
   color: #141414;
   -webkit-text-stroke: 3px #595959;
-  line-height: 1;
-  margin-right: -18px;
+  line-height: 0.85;
+  margin-right: -20px;
   z-index: 1;
   user-select: none;
 }
 
 .card-poster {
-  width: 150px;
-  height: 215px;
+  width: 155px;
+  height: 225px;
   border-radius: 6px;
   overflow: hidden;
   position: relative;
   z-index: 2;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
 }
 
 .card-poster img {
@@ -281,8 +299,8 @@ body {
   position: absolute;
   bottom: 0;
   width: 100%;
-  background: linear-gradient(transparent, rgba(0,0,0,0.95));
-  padding: 20px 8px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+  padding: 22px 8px 8px;
   font-size: 0.85rem;
   font-weight: bold;
 }
@@ -302,7 +320,7 @@ body {
 
 .modal-card {
   background: #181818;
-  max-width: 700px; /* Antes estaba en 900px: controla el ancho máximo de la ventana */
+  max-width: 700px;
   width: 100%;
   max-height: 90vh;
   border-radius: 10px;
@@ -331,7 +349,7 @@ body {
 .modal-card img {
   width: 100%;
   height: auto;
-  max-height: 58vh; /* Antes estaba en 75vh: controla qué tan alta se ve la foto */
+  max-height: 58vh;
   object-fit: contain;
   background-color: #0b0b0b;
   display: block;
@@ -390,11 +408,15 @@ body {
 }
 
 .letter-text {
-  /* ==========================================
-   ADAPTACIÓN PARA CELULARES (PANTALLAS MÓVILES)
+  line-height: 1.7;
+  font-size: 1.05rem;
+  color: #e5e5e5;
+}
+
+/* ==========================================
+   ADAPTACIÓN PARA CELULARES (APP NETFLIX)
    ========================================== */
 @media (max-width: 768px) {
-  /* Pantalla de perfil */
   .logo-top {
     position: static;
     margin-bottom: 20px;
@@ -406,7 +428,7 @@ body {
   }
 
   .profile-screen h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     margin-bottom: 24px;
   }
 
@@ -415,10 +437,9 @@ body {
     height: 135px;
   }
 
-  /* Barra superior (Navbar) */
   .navbar {
     padding: 12px 16px;
-    background: rgba(20, 20, 20, 0.92);
+    background: rgba(20, 20, 20, 0.94);
   }
 
   .nav-left {
@@ -438,83 +459,87 @@ body {
     font-size: 0.78rem;
   }
 
-  /* Banner principal (Hero) */
+  /* Portada estilo App móvil de Netflix (centrada abajo) */
   .hero {
     height: auto;
-    min-height: 72vh;
-    padding: 100px 20px 60px;
+    min-height: 74vh;
+    padding: 95px 20px 35px;
     align-items: flex-end;
+    text-align: center;
     background-position: center top;
   }
 
   .hero-content {
     margin-top: 0;
     max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .hero-title {
-    font-size: 2rem;
+    font-size: 2.1rem;
   }
 
   .meta {
+    justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
   }
 
   .hero-desc {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     margin-bottom: 18px;
   }
 
   .hero-buttons {
-    flex-direction: column;
+    flex-direction: row;
     width: 100%;
+    gap: 10px;
   }
 
-  .btn-play, .btn-info {
-    width: 100%;
-    text-align: center;
-    padding: 12px;
+  .btn-play,
+  .btn-info {
+    flex: 1;
+    padding: 11px 10px;
+    font-size: 0.92rem;
   }
 
-  /* Cuadrícula Top 10 ordenada en 2 columnas */
+  /* Fila Top 10 deslizable horizontalmente en móvil */
   .row {
-    padding: 15px 16px 50px;
-    margin-top: -15px;
+    padding: 10px 0 45px;
+    margin-top: 0;
   }
 
   .row h2 {
     font-size: 1.15rem;
-    margin-bottom: 14px;
+    padding: 0 16px;
+    margin-bottom: 8px;
   }
 
   .carousel {
-    grid-template-columns: repeat(2, 1fr);
+    padding: 10px 16px 20px;
     gap: 14px;
   }
 
-  .card {
-    justify-content: center;
-  }
-
   .rank-number {
-    font-size: 4.2rem;
-    -webkit-text-stroke: 2px #595959;
-    margin-right: -12px;
+    font-size: 5.8rem;
+    -webkit-text-stroke: 2.5px #666666;
+    margin-right: -16px;
   }
 
   .card-poster {
-    width: 115px;
-    height: 165px;
+    width: 130px;
+    height: 190px;
   }
 
   .card-caption {
-    font-size: 0.75rem;
-    padding: 15px 6px 6px;
+    font-size: 0.78rem;
+    padding: 18px 8px 8px;
   }
 
-  /* Ventana de foto ampliada y carta en celular */
+  /* Modales en móvil */
   .modal {
     padding: 10px;
   }
